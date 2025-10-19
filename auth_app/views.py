@@ -12,7 +12,7 @@ class LoginView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
-        serializer = LoginSerializer(date = request.data)
+        serializer = LoginSerializer(data = request.data)
 
         if serializer.is_valid():
             username = serializer.validated_data.get('username')
